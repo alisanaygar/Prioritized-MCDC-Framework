@@ -1,0 +1,5 @@
+,detected,detected,test_order_idx,test_order_idx,test_order_idx,ttffd_time_ms,ttffd_time_ms,ttffd_time_ms
+,sum,count,mean,median,std,mean,median,std
+strategy,,,,,,,,
+baseline,10,30,42.23,-1.0,79.45,949.87,1146.96,352.82
+prioritized,10,30,24.4,-1.0,50.83,873.78,1146.96,420.93

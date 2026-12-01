@@ -1,0 +1,7 @@
+fault_id,module,type,description,severity,active
+F-ADCS-01,adcs_safe_mode.c,Logic,Incorrect logical operator in safe mode entry condition (&& replaced with ||),High,True
+F-COMM-01,comm_packet_router.c,Boundary,Incorrect boundary condition for priority queue routing (> replaced with >=),Medium,True
+F-THERM-01,thermal_heater.c,Logic,Incorrect logic in hysteresis calculation (&& replaced with ||),Medium,True
+F-OBC-01,obc_health_mon.c,Condition,Inverted threshold check for memory alarm level (< replaced with >),High,True
+F-PAYL-01,payload_imaging.c,Condition,Inverted lighting constraint for burst mode (> replaced with <),Low,True
+F-FDIR-01,fdir_fault_isolate.c,Logic,Incorrect multiple fault condition in critical FDIR handling (|| replaced with &&),Critical,True

@@ -1,0 +1,31 @@
+module,asil,subsystem,function,maneuver_min,workload_units,n_decisions,n_vectors,test_drive
+brk_abs_slip_ctrl.c,D,Braking,Anti-lock braking wheel-slip control,6,900,7,11,ISO 14512 split-mu straight-line braking
+brk_ebd_distribution.c,C,Braking,Electronic brake-force distribution,5,750,7,10,UN R13-H laden / unladen braking
+brk_epb_hold.c,C,Braking,Electric parking brake apply / release,4,600,7,11,"Hill hold on 20% grade, dynamic apply at 30 km/h"
+brk_hill_start_assist.c,B,Braking,Hill-start assist rollback prevention,3,450,6,10,Hill start on 12% grade
+stb_esc_yaw_ctrl.c,D,Stability,Electronic stability yaw control,8,1200,7,12,"UN R140 / FMVSS 126 sine with dwell, 80 km/h"
+stb_tcs_traction.c,B,Stability,Traction control,5,750,6,10,Split-mu acceleration from standstill
+stb_rollover_mitig.c,C,Stability,Rollover mitigation,10,1500,7,11,"NHTSA fishhook, 56-80 km/h"
+str_eps_assist.c,D,Steering,Electric power steering assist,6,900,8,12,"ISO 7401 step steer, 80 km/h"
+str_steer_torque_limit.c,D,Steering,Steering overlay torque limiter,7,1050,7,11,"ISO 4138 steady-state circular, 40 m radius"
+adas_fcw_warning.c,B,ADAS,Forward collision warning,6,900,6,9,Euro NCAP AEB CCRm warning timing
+adas_aeb_decision.c,D,ADAS,Autonomous emergency braking decision,9,1350,7,12,Euro NCAP AEB Car-to-Car Rear (CCRs / CCRm / CCRb)
+adas_acc_speed.c,B,ADAS,Adaptive cruise control,12,1800,7,11,ISO 15622 ACC cut-in and stop-and-go
+adas_ldw_departure.c,A,ADAS,Lane departure warning,5,750,6,10,ISO 17361 lane departure warning
+adas_lka_lane_keep.c,B,ADAS,Lane keeping assist,8,1200,7,12,UN R79 / Euro NCAP LSS emergency lane keeping
+adas_bsd_blind_spot.c,A,ADAS,Blind-spot detection,6,900,6,9,ISO 17387 lane change decision aid
+adas_tsr_sign.c,QM,ADAS,Traffic sign recognition,4,600,6,9,Urban and motorway sign drive
+adas_park_assist.c,A,ADAS,Automated parking assist,7,1050,7,10,"ISO 16787 parallel parking, 6 m slot"
+pwt_throttle_monitor.c,C,Powertrain,E-Gas level-2 throttle monitor,5,750,6,10,Unintended-acceleration test drive
+pwt_motor_torque_arb.c,D,Powertrain,EV motor torque arbitration,6,900,7,11,"Launch, tip-in and ESC intervention drive"
+pwt_gear_select.c,B,Powertrain,Shift-by-wire and park lock,4,600,7,10,Park-lock engagement on 10% grade
+pwt_regen_blend.c,C,Powertrain,Regenerative / friction brake blending,6,900,7,10,100-0 km/h blended braking
+bms_cell_protect.c,D,Battery,HV battery cell protection,15,2250,8,12,DC fast charge and hot-climate drive
+pas_airbag_deploy.c,D,Passive safety,Frontal / side airbag deployment,12,1800,7,11,"Rough-road misuse no-fire (Belgian pave, curb strike) and sled pulses"
+bms_contactor_ctrl.c,C,Battery,HV contactor control,3,450,6,9,Crash HV disconnect and precharge test
+pas_belt_pretension.c,C,Passive safety,Seat-belt pretensioner,4,600,6,9,Pre-crash: AEB stop and evasive lane change
+pas_occupant_class.c,B,Passive safety,Occupant classification,3,450,6,8,"Passenger seat: adult, child seat, empty"
+bdy_headlamp_ctrl.c,B,Body,Headlamp and auto high beam control,10,1500,6,9,Night drive: oncoming traffic and tunnel entry
+bdy_wiper_rain.c,QM,Body,Rain-sensing wiper control,5,750,6,9,Rain tunnel and spray drive
+chs_tpms_monitor.c,A,Chassis,Tyre pressure monitoring,10,1500,6,9,UN R141 / FMVSS 138 slow-leak drive
+gw_dtc_manager.c,QM,Gateway,Diagnostic trouble code manager,3,450,6,9,Diagnostic session during test drive
