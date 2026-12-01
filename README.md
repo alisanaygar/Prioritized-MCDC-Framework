@@ -7,6 +7,21 @@ Each module gets a cost score from static metrics (cyclomatic complexity, NLOC, 
 Metrics:
 - **TTFFD**: time to first fault detection, wall-clock ms from benchmarked per-test times.
 - **APFD**: average percentage of faults detected, position based.
+- **WPT**: wasted project time (studies 2 and 3). Project time lost before verification exposes the faults, priced with escape-cost multipliers:
+
+  ```
+  latency = 0.5 * (TTFFD + (1 - APFD/100) * T_suite)      scaled to the real campaign length
+  WPT     = 1 * T_analysis + 3 * T_compile + 10 * latency
+  ```
+
+  `T_analysis` (metric measurement and cost sorting) is charged only to the cost-aware orderings; the random baseline needs no metrics. WPT is reported in cost-equivalent hours, not elapsed time, so it can exceed the campaign length. The campaign is 72 h of hardware-in-the-loop testing for study 2 and 34.4 h of test driving for study 3.
+- **WPC**: wasted project cost (study 3). WPT converted to USD:
+
+  ```
+  WPC = R_eng * (T_analysis + 3 * T_compile) + 10 * sum_i(tau_i) * R_drive
+  ```
+
+  `tau_i` is the campaign time fault `i` stays undetected, `R_eng` = 120 USD/h (engineering) and `R_drive` = 2000 USD/h (proving ground). The rates are common factors, so they set the absolute numbers but do not change the percentage comparison between orderings.
 
 The repository contains three studies that can be run independently.
 
@@ -92,6 +107,17 @@ Mean improvement over the random baseline (TTFFD % / APFD pp):
 
 Strict cost sorting pays off only when faults sit in high-cost modules. The interleaved ordering improves TTFFD in 49 of 50 cells and APFD in all 50.
 
+Wasted project time, mean over 50 cells (72 h campaign):
+
+| Ordering | WPT (cost-equivalent h) | Reduction vs baseline |
+|----------|-------------------------|-----------------------|
+| Baseline | 357.2 | - |
+| Strict | 378.2 | -5.9% |
+| Diversified | 368.3 | -3.1% |
+| Interleaved | 265.1 | +25.8% |
+
+WPT reduction by fault tier (mean of per-cell %): strict ranges from +68.9% (t1) to -78.7% (t5); interleaved stays positive in every tier (t1 +45.8%, t2 +22.7%, t3 +23.1%, t4 +30.7%, t5 +6.5%). Per-cell values are in the `wpt_h_*` and `latency_h_*` columns of `summary.csv`.
+
 ## Study 3: Automotive sweep (ISO 26262)
 
 Same 50-cell design on 30 automotive modules (ASIL QM-D) whose 306 MC/DC vectors stand for proving-ground test-drive runs. On top of TTFFD and APFD it reports wasted project cost (USD) and field risk (expected fatalities and field cost of faults that escape a campaign cut short by the release date).
@@ -123,8 +149,18 @@ Change versus the random baseline, mean over 50 cells (positive = better):
 |--------|--------|-------------|-------------|
 | Mean TTFFD | -16.0% | -9.7% | +36.8% |
 | APFD (relative) | -5.2% | -3.3% | +34.4% |
-| Wasted project cost | -10.7% | -6.6% | +36.0% |
+| Wasted project time (WPT) | -10.7% | -6.6% | +36.0% |
+| Wasted project cost (WPC) | -10.7% | -6.6% | +36.0% |
 | Expected fatalities | +42.7% | +24.5% | +38.6% |
+
+Absolute values, mean over 50 cells:
+
+| Ordering | WPT (cost-equivalent h) | WPC (million USD) |
+|----------|-------------------------|-------------------|
+| Baseline | 170.8 | 2.05 |
+| Strict | 189.1 | 2.27 |
+| Diversified | 182.1 | 2.19 |
+| Interleaved | 109.3 | 1.31 |
 
 Outputs: `summary.csv` (one row per cell), `faults.csv` (per-fault detail), `escape_curve.csv` and `figures/`.
 
